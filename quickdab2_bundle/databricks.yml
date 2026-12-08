@@ -1,0 +1,38 @@
+bundle:
+  name: quickdab2_bundle
+
+include:
+  - resources/*.yml
+sync:
+  exclude:
+    - AGENTS.md
+    - pyproject.toml
+  
+variables:
+  catalog:
+    description: UC catalog per target
+  schema:
+    description: Schema for the 837 pipeline
+    default: sch837
+  landing_volume:
+    description: Volume holding generator output
+    default: landing_837
+
+targets:
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-1083625187459851.11.azuredatabricks.net
+    variables:
+      catalog: quickdab2_dev
+
+  test:
+    mode: production
+    workspace:
+      host: https://adb-7405609678927881.1.azuredatabricks.net
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/${bundle.target}
+    variables:
+      catalog: quickdab2_test
+    run_as:
+      service_principal_name: 561df7a3-e9ad-472b-90eb-314272a296df
