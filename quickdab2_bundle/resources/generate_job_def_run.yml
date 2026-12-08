@@ -1,0 +1,20 @@
+resources:
+  jobs:
+    generate_and_run:
+      name: generate_and_run
+
+      tasks:
+        - task_key: generate_subscribers
+          notebook_task:
+            notebook_path: ../src/quickdab2_bundle_etl/generators/generate_subscribers.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              volume: ${var.landing_volume}
+              num_records: "9"
+
+        - task_key: refresh_pipeline
+          depends_on:
+            - task_key: generate_subscribers
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.quickdab2_bundle_etl.id}
