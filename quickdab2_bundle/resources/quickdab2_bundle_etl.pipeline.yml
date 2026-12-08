@@ -4,6 +4,8 @@ resources:
   pipelines:
     quickdab2_bundle_etl:
       name: quickdab2_bundle_etl
+      tags:
+        project: quickdab2
       catalog: ${var.catalog}
       schema: ${var.schema}
       serverless: true
