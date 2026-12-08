@@ -2,6 +2,8 @@ resources:
   jobs:
     generate_and_run:
       name: generate_and_run
+      tags:
+        project: quickdab2
 
       tasks:
         - task_key: generate_subscribers
