@@ -4,6 +4,8 @@ resources:
       name: generate_and_run
       tags:
         project: quickdab2
+      budget_policy_id: 
+        ${var.budget_policy_id}
 
       tasks:
         - task_key: generate_subscribers
