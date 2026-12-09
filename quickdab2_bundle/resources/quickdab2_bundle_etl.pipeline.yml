@@ -10,6 +10,7 @@ resources:
       schema: ${var.schema}
       serverless: true
       root_path: "../src/quickdab2_bundle_etl"
+      budget_policy_id: ${var.budget_policy_id}
 
       libraries:
         - glob:

@@ -17,6 +17,9 @@ variables:
   landing_volume:
     description: Volume holding generator output
     default: landing_837
+  budget_policy_id:
+    description: Serverless budget policy for cost attribution
+    default: e264864d-a47e-492b-b945-7781ebb838f4
 
 targets:
   dev:
