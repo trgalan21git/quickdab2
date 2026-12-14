@@ -1,0 +1,19 @@
+# resources/ref_load.job.yml
+resources:
+  jobs:
+    ref_load:
+      name: ref_load
+      budget_policy_id: ${var.budget_policy_id}
+      tags:
+        project: quickdab2
+      tasks:
+        - task_key: setup_ref_sources
+          notebook_task:
+            notebook_path: ../src/ref/setup_ref_sources.py
+            base_parameters:
+              catalog: ${var.catalog}
+        - task_key: refresh_ref_pipeline
+          depends_on:
+            - task_key: setup_ref_sources
+          pipeline_task:
+            pipeline_id: ${resources.pipelines.ref_pipeline.id}

@@ -1,0 +1,17 @@
+# resources/ref_pipeline.pipeline.yml
+resources:
+  pipelines:
+    ref_pipeline:
+      name: ref_pipeline
+      catalog: ${var.catalog}
+      schema: bronze                 # default schema; silver is fully qualified in code
+      serverless: true
+      budget_policy_id: ${var.budget_policy_id}
+      configuration:
+        ref_catalog: ${var.catalog}
+        load_group: clarity_ref
+      libraries:
+        - file:
+            path: ../src/ref/ref_pipeline.py
+      tags:
+        project: quickdab2
